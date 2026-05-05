@@ -11,7 +11,7 @@ import { Type } from "typebox";
 
 const ROOT = join(getAgentDir(), "managed-jobs");
 const POLL_MS = Number(process.env.PI_JOB_POLL_MS ?? 5000);
-const AUTO_FOLLOW_UP = (process.env.PI_JOB_AUTO_FOLLOW_UP ?? "1") !== "0";
+const AUTO_FOLLOW_UP = (process.env.PI_JOB_AUTO_FOLLOW_UP ?? "0") !== "0";
 const DEFAULT_TAIL_LINES = 24;
 const SUMMARY_TAIL_LINES = 18;
 const MAX_SUMMARY_CHARS = 1800;
@@ -136,6 +136,10 @@ function isInternalLogLine(line: string): boolean {
 		trimmed.includes(EXIT_MARKER) ||
 		trimmed.includes(FAIL_MARKER)
 	);
+}
+
+function tailUserLines(filePath: string, n: number): string[] {
+	return tailLines(filePath, n).filter((line) => !isInternalLogLine(line));
 }
 
 function parseProgress(job: ManagedJob, lines: string[]): void {
@@ -469,7 +473,7 @@ export default function jobExtension(pi: ExtensionAPI) {
 		if (!AUTO_FOLLOW_UP || !latestCtx) return;
 		for (const job of jobs.values()) {
 			if (job.status === "running" || job.notified) continue;
-			const tail = tailLines(job.logPath, SUMMARY_TAIL_LINES).join("\n").slice(-MAX_SUMMARY_CHARS);
+			const tail = tailUserLines(job.logPath, SUMMARY_TAIL_LINES).join("\n").slice(-MAX_SUMMARY_CHARS);
 			const message = [
 				`Managed job ${job.id} finished with status ${job.status}${job.exitCode !== undefined && job.exitCode !== null ? ` (exit ${job.exitCode})` : ""}.`,
 				`Command: ${job.command}`,

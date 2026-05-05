@@ -71,7 +71,7 @@ You can also pass `progressRegex` to the tool when starting a job.
 | `PI_JOB_POLL_MS` | `5000` | Poll interval for job status/log updates. |
 | `PI_JOB_RETENTION_DAYS` | `7` | Auto-prune completed jobs older than this. Set `0` to disable. |
 | `PI_JOB_OVERLAY_ROWS` | `12` | Number of content rows shown in the popup. |
-| `PI_JOB_AUTO_FOLLOW_UP` | `1` | Send a follow-up message when a job completes. Set `0` to disable. |
+| `PI_JOB_AUTO_FOLLOW_UP` | `0` | Send a follow-up message when a job completes. Set `1` to enable. |
 
 ## Notes
 
