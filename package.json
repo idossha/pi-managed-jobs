@@ -1,0 +1,17 @@
+{
+  "name": "pi-managed-jobs",
+  "version": "0.1.0",
+  "description": "Slim managed background jobs extension for the pi coding agent.",
+  "type": "module",
+  "keywords": ["pi-package", "pi-extension", "jobs", "background-jobs"],
+  "license": "MIT",
+  "pi": {
+    "extensions": ["./extensions/job.ts"]
+  },
+  "peerDependencies": {
+    "@mariozechner/pi-ai": "*",
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*",
+    "typebox": "*"
+  }
+}
